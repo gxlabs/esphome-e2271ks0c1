@@ -118,12 +118,12 @@ bool E2271KS0C1::transfer_data() {
     this->command(ADDR_FRAME1);
     this->start_data_();
     this->write_array(this->prev_.data(), n);
-    this->end_data_();
+    this->disable();
 
     this->command(ADDR_FRAME2);
     this->start_data_();
     this->write_array(this->tx_.data(), n);
-    this->end_data_();
+    this->disable();
 
     // Set CDI AFTER frame data (send twice per datasheet)
     uint8_t vcom_setting = 0x07;
@@ -137,12 +137,12 @@ bool E2271KS0C1::transfer_data() {
     this->command(ADDR_FRAME1);
     this->start_data_();
     this->write_array(this->tx_.data(), n);
-    this->end_data_();
+    this->disable();
 
     this->command(ADDR_FRAME2);
     this->start_data_();
     for (size_t i = 0; i < n; i++) this->write_byte(0x00);
-    this->end_data_();
+    this->disable();
   }
 
   ESP_LOGD(TAG, "transfer_data() complete");
