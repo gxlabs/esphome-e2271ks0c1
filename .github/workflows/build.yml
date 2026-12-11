@@ -1,0 +1,40 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # weekly, to catch breakage from new ESPHome releases
+    - cron: 0 6 * * 1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        esphome: [stable, beta]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1     # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9     # v6.1.0
+        with:
+          path: |
+            ~/.platformio
+            .esphome
+          key: ${{ runner.os }}-esphome-${{ matrix.esphome }}-${{ hashFiles('bitclock.example.yaml') }}
+          restore-keys: ${{ runner.os }}-esphome-${{ matrix.esphome }}-
+      - name: Prepare config
+        run: |
+          printf 'wifi_ssid: ci\nwifi_password: cipassword\n' > secrets.yaml
+          sed 's|path: /config/esphome/external_components|path: components|' bitclock.example.yaml > ci.yaml
+      - uses: esphome/build-action@1ea591a88df2ba3f54cdb205620eefea29400d2e     # v8.2.0
+        with:
+          yaml-file: ci.yaml
+          version: ${{ matrix.esphome }}

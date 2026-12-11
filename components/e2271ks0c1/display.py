@@ -25,24 +25,22 @@ EPaperBase = epaper_spi_ns.class_(
 )
 E2271KS0C1 = e2271_ns.class_("E2271KS0C1", EPaperBase)
 
-CONFIG_SCHEMA = (
-    display.FULL_DISPLAY_SCHEMA.extend(
-        spi.spi_device_schema(
-            default_mode="MODE0",
-            default_data_rate=4_000_000,
-        )
+CONFIG_SCHEMA = display.FULL_DISPLAY_SCHEMA.extend(
+    spi.spi_device_schema(
+        default_mode="MODE0",
+        default_data_rate=4_000_000,
     )
-    .extend(
-        {
-            cv.GenerateID(): cv.declare_id(E2271KS0C1),
-            cv.Required(CONF_DC_PIN): pins.gpio_output_pin_schema,
-            cv.Required(CONF_RESET_PIN): pins.gpio_output_pin_schema,
-            cv.Required(CONF_BUSY_PIN): pins.gpio_input_pin_schema,
-            cv.Optional(CONF_FULL_UPDATE_EVERY, default=30): cv.int_range(1, 255),
-            cv.Optional(CONF_TEMPERATURE_C, default=25.0): cv.float_,
-        }
-    )
+).extend(
+    {
+        cv.GenerateID(): cv.declare_id(E2271KS0C1),
+        cv.Required(CONF_DC_PIN): pins.gpio_output_pin_schema,
+        cv.Required(CONF_RESET_PIN): pins.gpio_output_pin_schema,
+        cv.Required(CONF_BUSY_PIN): pins.gpio_input_pin_schema,
+        cv.Optional(CONF_FULL_UPDATE_EVERY, default=30): cv.int_range(1, 255),
+        cv.Optional(CONF_TEMPERATURE_C, default=25.0): cv.float_,
+    }
 )
+
 
 async def to_code(config):
     # ctor signature: (const char* name, int width, int height, const uint8_t* init, size_t init_len)
