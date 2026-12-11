@@ -296,7 +296,7 @@ external_components:
   - source:
       type: local
       path: /config/esphome/external_components
-    components: [ e2271ks0c1 ]
+    components: [e2271ks0c1]
 
   # Standalone ESPHome: use git source (comment out local above, uncomment below)
   # - source:
@@ -474,21 +474,20 @@ font:
     extras:
       - file: "https://github.com/Templarian/MaterialDesign-Webfont/raw/master/fonts/materialdesignicons-webfont.ttf"
         glyphs:
-          - "\U000F005D"  # mdi:arrow-up
-          - "\U000F0045"  # mdi:arrow-down
+          - "󰁝"           # mdi:arrow-up
+          - "󰁅"           # mdi:arrow-down
 
   # Material Design Icons
   - file: "https://github.com/Templarian/MaterialDesign-Webfont/raw/master/fonts/materialdesignicons-webfont.ttf"
     id: font_icons
     size: 24
     glyphs:
-      - "\U000F091F"  # mdi:wifi-strength-1
-      - "\U000F0922"  # mdi:wifi-strength-2
-      - "\U000F0925"  # mdi:wifi-strength-3
-      - "\U000F0928"  # mdi:wifi-strength-4
-      - "\U000F092B"  # mdi:wifi-strength-off
-      - "\U000F07E4"  # mdi:molecule-co2
-      - "\U000F050F"  # mdi:thermometer
-      - "\U000F058E"  # mdi:water-percent
-      - "\U000F0D43"  # mdi:air-purifier
-
+      - "󰤟"           # mdi:wifi-strength-1
+      - "󰤢"           # mdi:wifi-strength-2
+      - "󰤥"           # mdi:wifi-strength-3
+      - "󰤨"           # mdi:wifi-strength-4
+      - "󰤫"           # mdi:wifi-strength-off
+      - "󰟤"           # mdi:molecule-co2
+      - "󰔏"           # mdi:thermometer
+      - "󰖎"           # mdi:water-percent
+      - "󰵃"           # mdi:air-purifier
