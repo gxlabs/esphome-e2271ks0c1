@@ -9,8 +9,9 @@ static const char *const TAG = "e2271ks0c1";
 
 static inline uint8_t encode_temp_tsset(float temp_c, bool fast) {
   int t = (int) lroundf(temp_c);
-  uint8_t ts = (uint8_t) (t & 0xFF);   // 2's complement via cast
-  if (fast) ts |= 0x40;
+  uint8_t ts = (uint8_t) (t & 0xFF);  // 2's complement via cast
+  if (fast)
+    ts |= 0x40;
   return ts;
 }
 
@@ -45,8 +46,8 @@ bool E2271KS0C1::transfer_data() {
   // (base class manages update_count_ and increments after refresh_screen)
   const bool partial = this->update_count_ != 0;
   const bool fast = partial;
-  ESP_LOGD(TAG, "Update mode: %s (count=%u, full_every=%u)",
-           fast ? "FAST" : "FULL", this->update_count_, this->full_update_every_);
+  ESP_LOGD(TAG, "Update mode: %s (count=%u, full_every=%u)", fast ? "FAST" : "FULL", this->update_count_,
+           this->full_update_every_);
 
   // Soft reset only on full updates (causes flash if done every time)
   if (!partial) {
@@ -63,7 +64,7 @@ bool E2271KS0C1::transfer_data() {
   const int src_height = 176;
   const int dst_width = 176;
   const int dst_height = 264;
-  const size_t n = (size_t)(dst_width * dst_height / 8);  // 5808 bytes
+  const size_t n = (size_t) (dst_width * dst_height / 8);  // 5808 bytes
 
   if (this->tx_.size() != n) {
     this->tx_.assign(n, 0x00);
@@ -141,7 +142,8 @@ bool E2271KS0C1::transfer_data() {
 
     this->command(ADDR_FRAME2);
     this->start_data_();
-    for (size_t i = 0; i < n; i++) this->write_byte(0x00);
+    for (size_t i = 0; i < n; i++)
+      this->write_byte(0x00);
     this->disable();
   }
 
